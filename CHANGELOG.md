@@ -2,6 +2,12 @@
 
 Les changements notables de YokusoTD, du plus récent au plus ancien.
 
+## 1.4.3 · 29 novembre 2026
+
+### Équilibrage
+
+- **Mode infini, vague 40** : c'est la première vague avec deux boss en même temps, et elle était presque impossible à passer (Ura y avait environ 150 000 PV). Ses boss ont maintenant 60 % d'armure en moins et 2 fois moins de PV. Le bot la passe désormais au terrain 1 dès le rang 3, et au terrain 10 au rang 6.
+
 ## 1.4.2 · 28 novembre 2026
 
 ### Corrigé

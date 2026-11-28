@@ -742,7 +742,7 @@ body.rot .mbody,body.rot .paths,body.rot .opt-p,body.rot #end .end2{touch-action
       <button class="bt-sq sumi" id="bookBtn"><img class="k" data-ic="oni" alt=""><span class="l">Livre des Oni</span><em id="bookNew"></em></button>
       <button class="bt-sq ishi" id="optBtn"><img class="k" data-ic="gear" alt=""><span class="l">Réglages</span></button>
     </nav>
-    <span class="ver">v1.4.2</span>
+    <span class="ver">v1.4.3</span>
     <div class="fsbar" id="fsbar" hidden><span id="fsTxt">Ce navigateur intégré bloque le plein écran.</span><button class="btn red" id="fsOpen">Ouvrir dans Chrome</button><button class="fsx" id="fsX" aria-label="Fermer">✕</button></div>
     <div class="opt" id="opt" role="dialog" aria-modal="true" aria-labelledby="optT"><div class="opt-p">
       <div class="opt-h"><img data-ic="gear" alt=""><h2 id="optT">Réglages</h2></div>
@@ -750,7 +750,7 @@ body.rot .mbody,body.rot .paths,body.rot .opt-p,body.rot #end .end2{touch-action
       <label class="sw"><span>Effets sonores</span><input type="checkbox" id="oSfx"><i aria-hidden="true"></i></label>
       <label class="sw" id="oFullL"><span>Plein écran automatique</span><input type="checkbox" id="oFs"><i aria-hidden="true"></i></label>
       <div class="opt-b"><button class="btn" id="oFull">Plein écran</button><button class="btn red" id="oInst" hidden>Installer l'appli (sans barre)</button><p class="inst" id="oInstTip" hidden></p><button class="btn" id="oReset">Effacer la progression</button></div>
-      <p class="cred">YokusoTD v1.4.2 · un tower defense de FireTalesHy<br>Effets d'attaque : pixelfx (licence MIT)</p>
+      <p class="cred">YokusoTD v1.4.3 · un tower defense de FireTalesHy<br>Effets d'attaque : pixelfx (licence MIT)</p>
       <button class="btn red" id="oClose">Fermer</button>
     </div></div>
   </div>
@@ -1496,12 +1496,14 @@ function startWave(){
   S.queue.sort((a,b)=>a.at-b.at);S.spawnT=0;
   banner(S.wave);sfx('taiko',1);setTimeout(()=>sfx('taiko',.7),240);$('#hint').style.opacity=0;ui();preview();
 }
-function spawn(type,d,off){const o=ONI[type],m=hpMul(S.wave);if(!S.sim&&!SV.seen.includes(type)){SV.seen.push(type);save()}
-  S.enemies.push({type,o,hp:o.hp*m,max:o.hp*m,spd:o.spd*(1+Math.min(.35,S.wave*.012)),d:d??-rnd()*6,off:off??(rnd()-.5)*8,x:-20,y:0,anim:rnd()*4,flash:0,slow:0,slowF:0,stun:0,burn:0,burnD:0,fl:false,ph:rnd()*6,dead:false,eth:0,ht:rnd()*3,pt:2+rnd()*2})}
+// mode infini : la vague 40 (2 boss d'un coup) était un mur ; ses boss ont 60 % d'armure en moins et 2 fois moins de PV
+const ARM40=.4,HP40=.5;
+function spawn(type,d,off){const o=ONI[type],w40=S.endless&&S.wave==40&&o.boss,m=hpMul(S.wave)*(w40?HP40:1);if(!S.sim&&!SV.seen.includes(type)){SV.seen.push(type);save()}
+  S.enemies.push({type,o,armK:w40?ARM40:1,hp:o.hp*m,max:o.hp*m,spd:o.spd*(1+Math.min(.35,S.wave*.012)),d:d??-rnd()*6,off:off??(rnd()-.5)*8,x:-20,y:0,anim:rnd()*4,flash:0,slow:0,slowF:0,stun:0,burn:0,burnD:0,fl:false,ph:rnd()*6,dead:false,eth:0,ht:rnd()*3,pt:2+rnd()*2})}
 function hurt(e,dmg,kind,silent){
   if(e.dead)return;
   if(e.o.fly&&(kind=='fire'||kind=='burn'))dmg*=.5;
-  if(e.o.arm&&kind!='burn'&&kind!='ap')dmg=Math.max(dmg*.3,dmg-e.o.arm*(1+S.wave*.05));
+  if(e.o.arm&&kind!='burn'&&kind!='ap')dmg=Math.max(dmg*.3,dmg-e.o.arm*e.armK*(1+S.wave*.05));
   e.hp-=dmg;if(!silent)e.flash=.08;
   if(e.hp<=0){e.dead=true;kill(e)}}
 function kill(e){if(!S.sim)S.kills=(S.kills||0)+1;

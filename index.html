@@ -27,6 +27,7 @@ html,body{margin:0;height:100%;background:#0c080d;overflow:hidden;font:600 16px/
 #stage{position:absolute;left:0;top:0;overflow:hidden;background:#000}
 #gl,#fb{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
 #fb{display:none}
+body.wide #gl,body.wide #fb{object-fit:cover}
 .hud{position:absolute;inset:0;pointer-events:none;font-size:clamp(12px,calc(var(--u)*1.55),22px);--bh:clamp(34px,calc(var(--u)*3.9),56px)}
 .hud .btn,#card,#card *,#pausePanel,#pausePanel *{pointer-events:auto}
 .hud.off{display:none}
@@ -435,7 +436,7 @@ body.rot{position:absolute;top:0;transform:rotate(90deg);transform-origin:0 0}
 /* dock du menu principal : 2 tuiles | Jouer | 2 tuiles */
 .dock{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:.7em;z-index:3;font-size:clamp(11px,calc(var(--u)*2.15),24px)}
 .dock .bt-sq{font-size:1em;width:5.6em;height:5.4em}
-.dock .bt-go{font-size:2.6em;height:2.15em;min-width:6.6em;margin:0 .15em;padding:0 .7em 0 .45em;gap:.3em}
+.dock .bt-go{font-size:2.6em;height:auto;min-height:2.15em;padding-top:.1em!important;padding-bottom:.2em!important;min-width:6.6em;margin:0 .15em;padding:0 .7em 0 .45em;gap:.3em}
 .dock .bt-go .l{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
 .bt-sq img.k,.bt-go img.k{image-rendering:pixelated;filter:drop-shadow(0 .12em 0 rgba(0,0,0,.4))}
 .bt-sq img.k{font-size:1em;width:3em;height:2.6em;object-fit:contain;margin-bottom:.15em}
@@ -466,6 +467,9 @@ body.rot{position:absolute;top:0;transform:rotate(90deg);transform-origin:0 0}
 .ilv .irc .ic{width:1.1em}
 .ilv.lk{cursor:not-allowed;opacity:.5;filter:grayscale(.85)}.ilv.lk .irc{color:var(--washi);opacity:.8}
 body.rot .mbody,body.rot .paths,body.rot .opt-p,body.rot #end .end2{touch-action:none}
+.fsbar{position:absolute;left:50%;top:.7em;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:.6em;padding:.35em .4em .35em 1em;font-size:clamp(11px,calc(var(--u)*2),20px);font-weight:700;color:var(--ink);white-space:nowrap;background:linear-gradient(#f6ecd4,#e2cfa6);border-radius:2em;box-shadow:0 0 0 .14em var(--ink),0 .4em 1em rgba(0,0,0,.5);animation:popIn .25s ease-out}
+.fsbar[hidden]{display:none}.fsbar .btn{height:2.1em;padding:0 1em;color:var(--washi);border-radius:1.2em}
+.fsx{width:2em;height:2em;border:0;border-radius:50%;background:rgba(28,18,32,.12);color:var(--ink);font:inherit;cursor:pointer}
 .ver{position:absolute;right:1.4%;bottom:1%;font-size:.62em;opacity:.45;z-index:3}
 /* réglages */
 .opt{position:absolute;inset:0;z-index:8;display:none;place-items:center;background:rgba(12,8,13,.62);backdrop-filter:blur(2px)}
@@ -738,14 +742,15 @@ body.rot .mbody,body.rot .paths,body.rot .opt-p,body.rot #end .end2{touch-action
       <button class="bt-sq sumi" id="bookBtn"><img class="k" data-ic="oni" alt=""><span class="l">Livre des Oni</span><em id="bookNew"></em></button>
       <button class="bt-sq ishi" id="optBtn"><img class="k" data-ic="gear" alt=""><span class="l">Réglages</span></button>
     </nav>
-    <span class="ver">v1.4.1</span>
+    <span class="ver">v1.4.2</span>
+    <div class="fsbar" id="fsbar" hidden><span id="fsTxt">Ce navigateur intégré bloque le plein écran.</span><button class="btn red" id="fsOpen">Ouvrir dans Chrome</button><button class="fsx" id="fsX" aria-label="Fermer">✕</button></div>
     <div class="opt" id="opt" role="dialog" aria-modal="true" aria-labelledby="optT"><div class="opt-p">
       <div class="opt-h"><img data-ic="gear" alt=""><h2 id="optT">Réglages</h2></div>
       <label class="sw"><span>Musique</span><input type="checkbox" id="oMus"><i aria-hidden="true"></i></label>
       <label class="sw"><span>Effets sonores</span><input type="checkbox" id="oSfx"><i aria-hidden="true"></i></label>
       <label class="sw" id="oFullL"><span>Plein écran automatique</span><input type="checkbox" id="oFs"><i aria-hidden="true"></i></label>
       <div class="opt-b"><button class="btn" id="oFull">Plein écran</button><button class="btn red" id="oInst" hidden>Installer l'appli (sans barre)</button><p class="inst" id="oInstTip" hidden></p><button class="btn" id="oReset">Effacer la progression</button></div>
-      <p class="cred">YokusoTD v1.4.1 · un tower defense de FireTalesHy<br>Effets d'attaque : pixelfx (licence MIT)</p>
+      <p class="cred">YokusoTD v1.4.2 · un tower defense de FireTalesHy<br>Effets d'attaque : pixelfx (licence MIT)</p>
       <button class="btn red" id="oClose">Fermer</button>
     </div></div>
   </div>
@@ -1871,12 +1876,17 @@ function composite(T){
 
 /* ---------- interface ---------- */
 const stage=$('#stage'),side=$('#side'),dragEl=$('#drag');let SW=0,SH=0;
-const SIDE=.3;
+let SIDE=.3;// largeur de la barre des cartes (en hauteurs d'écran), élargie jusqu'à .45 sur les écrans très allongés
 /* plein écran : automatique au premier toucher sur mobile (le geste est obligatoire), appli installable (manifest) */
 const MOBILE=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent),STANDALONE=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone===true;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
-function goFull(){const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(!rq||document.fullscreenElement||document.webkitFullscreenElement)return;
-  try{const p=rq.call(d,{navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
+const INAPP=/Snapchat|Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Twitter|; wv\)|WebView|GSA\//i.test(navigator.userAgent),ANDROID=/Android/i.test(navigator.userAgent);let fsDismiss=false;
+function fsHint(){const b=$('#fsbar');if(!b||fsDismiss||STANDALONE||!MOBILE)return;$('#fsTxt').textContent=IOS?"Pour le plein écran : menu ⋯ puis « Ouvrir dans Safari », puis « Sur l'écran d'accueil ».":'Ce navigateur intégré bloque le plein écran.';$('#fsOpen').style.display=ANDROID?'':'none';b.hidden=false}
+function goFull(){const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement)return;if(!rq){fsHint();return}
+  try{const p=rq.call(d,{navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(fsHint)}catch(e){fsHint()}}
+addEventListener('DOMContentLoaded',()=>{if(INAPP)fsHint();$('#fsX').onclick=e=>{e.stopPropagation();fsDismiss=true;$('#fsbar').hidden=true};
+  $('#fsOpen').onclick=e=>{e.stopPropagation();const u=location.host+location.pathname+location.search;location.href=`intent://${u}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`}});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)$('#fsbar').hidden=true});
 addEventListener('pointerup',e=>{if(MOBILE&&!STANDALONE&&e.pointerType!='mouse'&&SV.opt&&SV.opt.fs)goFull()},true);
 if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let ROT=false;// portrait sur téléphone : toute l'interface pivote d'un quart de tour, le jeu reste en paysage
@@ -1893,10 +1903,12 @@ const loc=ev=>ROT?[ev.clientY,innerWidth-ev.clientX]:[ev.clientX,ev.clientY];
   addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true)}
 function fit(){const vw=innerWidth,vh=innerHeight;ROT=vh>vw*1.1&&Math.min(vw,vh)<900;document.body.classList.toggle('rot',ROT);
   const bs=document.body.style;if(ROT){bs.width=vh+'px';bs.height=vw+'px';bs.left=vw+'px'}else{bs.width=bs.height=bs.left=''}
-  const w=ROT?vh:vw,h=ROT?vw:vh,on=state=='play',ratio=16/9+(on?SIDE:0);let sh=Math.min(h,w/ratio);const sw=sh*16/9,tw=sw+(on?sh*SIDE:0),l=(w-tw)/2,t=(h-sh)/2;SW=sw;SH=sh;
+  const w=ROT?vh:vw,h=ROT?vw:vh,on=state=='play';SIDE=Math.min(.45,Math.max(.3,w/h-16/9));const ratio=16/9+(on?SIDE:0);let sh=Math.min(h,w/ratio),sw=sh*16/9;const tw=sw+(on?sh*SIDE:0);let l=(w-tw)/2,t=(h-sh)/2;
+  // hors partie, les menus prennent tout l'écran ; le décor est recadré (object-fit) au lieu d'être entouré de bandes noires
+  if(!on){sh=Math.min(h,w*.75);sw=w;l=0;t=(h-sh)/2}SW=sw;SH=sh;document.body.classList.toggle('wide',!on);
   Object.assign(stage.style,{width:sw+'px',height:sh+'px',left:l+'px',top:t+'px'});document.body.style.setProperty('--u',(sh/100)+'px');
   Object.assign(side.style,{left:l+sw+'px',top:t+'px',width:sh*SIDE+'px',height:sh+'px'});side.classList.toggle('show',on);
-  const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(sw*dpr);cv.height=Math.round(sh*dpr)}
+  const dpr=Math.min(2,devicePixelRatio||1),cw=Math.max(sw,sh*16/9);cv.width=Math.round(cw*dpr);cv.height=Math.round(cw*9/16*dpr)}
 addEventListener('resize',fit);
 const toScr=(x,y)=>[x/W*SW,y/H*SH];
 const cardEl=$('#card'),tipEl=$('#tip');

@@ -2,6 +2,17 @@
 
 Les changements notables de YokusoTD, du plus récent au plus ancien.
 
+## 1.4.2 · 28 novembre 2026
+
+### Corrigé
+
+- Sur les téléphones très allongés, les menus gardaient un format 16:9 avec des bandes noires : ils occupent maintenant tout l'écran (le décor est recadré). En partie, la barre des cartes s'élargit pour remplir l'écran.
+- Le sous-titre du bouton Jouer (prochain niveau) ne déborde plus.
+
+### Ajouté
+
+- Dans le navigateur intégré d'une appli (Snapchat, Instagram, TikTok…), qui bloque le plein écran, un bandeau propose « Ouvrir dans Chrome » (Android) ou explique comment passer par Safari (iPhone).
+
 ## 1.4.1 · 28 novembre 2026
 
 ### Ajouté

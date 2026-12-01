@@ -2,6 +2,23 @@
 
 Les changements notables de YokusoTD, du plus récent au plus ancien.
 
+## 1.5.0 · 1er décembre 2026
+
+### Ajouté
+
+- **Déplacer un personnage pour 50 pièces** : bouton « Déplacer » dans sa fiche. Un fantôme suit le doigt ou la souris avec sa portée, vert si l'emplacement est libre, rouge sinon. Le personnage garde son niveau, sa voie et sa valeur de revente. Échap, clic droit ou toucher le personnage lui-même annule.
+
+### Modifié
+
+- **Interface en jeu refaite**, en laque, or et washi :
+  - plaque de vague avec sceau et barre de progression ;
+  - boutons ronds en laque en haut à droite, jauge d'encre du pinceau lumineuse ;
+  - « Prochaine vague » dans un bandeau washi, les Oni en médaillons (le boss en rouge et or) ;
+  - vies et pièces sur des plaques dorées, qui tremblent en rouge quand un Oni passe et s'illuminent quand on gagne des pièces ;
+  - cartes d'équipe teintées par rareté, bouton de vague en tambour taiko ;
+  - fiche de personnage avec portrait en médaillon, statistiques en pastilles et voies en cartes ;
+  - barre de boss avec portrait et graduations, bannières de vague sur un coup de pinceau, panneau de pause en washi.
+
 ## 1.4.3 · 29 novembre 2026
 
 ### Équilibrage

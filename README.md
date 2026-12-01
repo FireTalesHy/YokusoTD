@@ -8,7 +8,7 @@ Tower defense 2D dans le Japon médiéval. Des hordes d'Oni descendent de la mon
 
 Fonctionne sur ordinateur et sur mobile, en paysage comme en portrait (l'interface pivote toute seule). Rien à installer : un seul fichier, `index.html`.
 
-Nouveautés de la version 1.2 : 5 coffres à gagner en jouant, ouverture animée, amélioration des personnages avec les doublons et nouvel écran de fin de combat. Le détail est dans le [journal des modifications](CHANGELOG.md).
+Nouveautés de la version 1.5 : déplacement des personnages pour 50 pièces et toute l'interface en jeu refaite. Le détail est dans le [journal des modifications](CHANGELOG.md).
 
 <p align="center"><img src="docs/images/jeu.png" width="820" alt="Partie en cours : à gauche le panneau d'amélioration d'un archer avec ses deux voies, à droite la barre d'équipe"></p>
 
@@ -23,7 +23,8 @@ Nouveautés de la version 1.2 : 5 coffres à gagner en jouant, ouverture animée
 3. Lance la vague avec le gros bouton rond. Chaque Oni tué rapporte des pièces.
 4. Avant un niveau difficile, ouvre le **Livre des Oni** depuis le menu : chaque Oni rencontré y a sa fiche et des conseils pour le battre.
 5. Touche un personnage posé pour l'améliorer : au premier niveau, tu choisis une de ses deux voies d'évolution, puis tu la montes jusqu'au niveau 5. Pour le vendre, touche « Vendre » puis « Confirmer ».
-6. Un Oni qui atteint le sanctuaire te coûte des vies (♥). À zéro, c'est perdu.
+6. Un personnage mal placé ? Dans sa fiche, **Déplacer** (50 pièces) le fait changer de place en gardant son niveau et sa voie. Échap annule.
+7. Un Oni qui atteint le sanctuaire te coûte des vies (♥). À zéro, c'est perdu.
 
 En cas de coup dur, le **pinceau** ralentit le temps : trace un trait d'encre sur les Oni pour les trancher.
 
@@ -34,7 +35,7 @@ En cas de coup dur, le **pinceau** ralentit le temps : trace un trait d'encre su
 | `U` | Améliorer le personnage sélectionné |
 | `B` | Pinceau |
 | `F` | Vitesse ×1, ×2, ×3 |
-| `P` / `Échap` | Pause |
+| `P` / `Échap` | Pause (Échap annule d'abord un déplacement en cours) |
 | `M` | Son |
 
 La musique, les effets sonores et le plein écran se règlent depuis le bouton **Réglages** du menu principal.

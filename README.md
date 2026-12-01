@@ -8,7 +8,7 @@ Tower defense 2D dans le Japon médiéval. Des hordes d'Oni descendent de la mon
 
 Fonctionne sur ordinateur et sur mobile, en paysage comme en portrait (l'interface pivote toute seule). Rien à installer : un seul fichier, `index.html`.
 
-Nouveautés de la version 1.5 : déplacement des personnages pour 50 pièces et toute l'interface en jeu refaite. Le détail est dans le [journal des modifications](CHANGELOG.md).
+Nouveautés de la version 1.6 : terrains redessinés avec deux nouvelles chartes de pixel art, la porte des Oni au bout de chaque chemin et des tracés à plusieurs entrées. Le détail est dans le [journal des modifications](CHANGELOG.md).
 
 <p align="center"><img src="docs/images/jeu.png" width="820" alt="Partie en cours : à gauche le panneau d'amélioration d'un archer avec ses deux voies, à droite la barre d'équipe"></p>
 
@@ -16,10 +16,12 @@ Nouveautés de la version 1.5 : déplacement des personnages pour 50 pièces et 
 
 <p align="center"><img src="docs/images/carte2.png" width="820" alt="Au-delà de la Porte : deuxième carte, dix sceaux du jardin des glycines au nord-ouest jusqu'à l'île de Yomi au sud-est"></p>
 
+<p align="center"><img src="docs/images/terrains.png" width="820" alt="Huit terrains du jeu avec les nouveaux décors en pixel art et la porte des Oni au bout des chemins"></p>
+
 ## Comment jouer
 
 1. Choisis un niveau sur la carte du pays : touche un sceau pour voir sa fiche, retouche-le ou appuie sur « Jouer » pour le lancer. Une fois la Porte des Oni scellée, le bouton « Au-delà » ouvre la deuxième carte.
-2. Glisse un personnage depuis la barre de droite et lâche-le sur le terrain. Le cercle montre sa portée ; il devient rouge si l'endroit est interdit (chemin, eau, décor).
+2. Glisse un personnage depuis la barre de droite et lâche-le sur le terrain. Le cercle montre sa portée ; il devient rouge si l'endroit est interdit (chemin, eau, décor). Certains niveaux ont plusieurs entrées : surveille tous les chemins jusqu'à la porte des Oni.
 3. Lance la vague avec le gros bouton rond. Chaque Oni tué rapporte des pièces.
 4. Avant un niveau difficile, ouvre le **Livre des Oni** depuis le menu : chaque Oni rencontré y a sa fiche et des conseils pour le battre.
 5. Touche un personnage posé pour l'améliorer : au premier niveau, tu choisis une de ses deux voies d'évolution, puis tu la montes jusqu'au niveau 5. Pour le vendre, touche « Vendre » puis « Confirmer ».

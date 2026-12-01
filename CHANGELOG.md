@@ -2,6 +2,20 @@
 
 Les changements notables de YokusoTD, du plus récent au plus ancien.
 
+## 1.6.0 · 1er décembre 2026
+
+### Ajouté
+
+- **Porte des Oni au bout de chaque chemin** : les Oni disparaissent sous son arche, ses lanternes s'allument la nuit.
+- **Tracés à plusieurs entrées** : 2 entrées qui se rejoignent (Rizières, Col d'automne, Glycines, Château de Himeji, Dunes), 2 entrées face à face avec la porte au centre (Village de Kōga, Porte des Oni, Sources de Hakone, Mont Osore) et 3 entrées (Monts enneigés, Yomi). Les Oni se répartissent entre les entrées.
+- **Nouveaux sens de parcours** : de droite à gauche (Forêt de bambous, Théiers d'Uji, Glaces d'Ezo), depuis l'horizon en zigzag (Gorges de Kiso), serpentin de gauche à droite (Côte de Suma).
+
+### Modifié
+
+- **Terrains redessinés avec deux chartes de pixel art** : village féodal pour le monde 1, Japon fantastique pour le monde 2. Sol, chemins, eau, ciels, nuages, arbres, bâtiments, lanternes et décors en viennent. Chaque niveau a ses éléments (maisons et échoppes au village, château à Himeji, pagode aux glycines, cascade dans les gorges, cristaux dans la forêt des kodama…). La neige, le volcan, les marais, la Porte des Oni, le mont Osore et Yomi gardent leurs couleurs.
+- La Vallée des cerisiers profite aussi du décor enrichi.
+- Résistance des Oni réajustée aux niveaux 7, 8, 10, 18, 19 et 20 pour garder la difficulté avec les nouveaux tracés.
+
 ## 1.5.0 · 1er décembre 2026
 
 ### Ajouté
